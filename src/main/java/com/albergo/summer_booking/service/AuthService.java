@@ -28,12 +28,12 @@ public class AuthService {
 
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
-                        request.getEmail(),
+                        request.getUsername(),
                         request.getPassword()
                 )
         );
 
-        User user = userService.findByEmail(request.getEmail());
+        User user = userService.findByUsername(request.getUsername());
 
         return jwtService.generateToken(user);
     }
